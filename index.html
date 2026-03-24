@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Scanner + Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>QR Scanner and Generator</h1>
+
+    <div class="mobileSwitcher" aria-label="Choose tool">
+      <button id="showScannerPanel" class="switcherButton switcherButtonActive" type="button">
+        QR Scanner
+      </button>
+      <button id="showGeneratorPanel" class="switcherButton" type="button">
+        QR Generator
+      </button>
+      <button id="showPasswordPanel" class="switcherButton" type="button">
+        Password Generator
+      </button>
+    </div>
+
+    <div class="splitRow">
+      <section class="panel panelActive" id="scannerPanel" aria-labelledby="scannerTitle">
+        <h2 id="scannerTitle">Part 1: QR Scanner</h2>
+
+        <div class="stepList">
+          <p class="stepItem">Step 1: Enter password</p>
+        </div>
+
+        <div class="generatorControls scannerPasswordWrap">
+          <input
+            id="scanPassword"
+            type="password"
+            placeholder="Enter password to decrypt"
+            aria-label="Scanner password"
+          />
+        </div>
+
+        <div class="stepList">
+          <p class="stepItem">Step 2: Scan QR</p>
+        </div>
+
+        <div class="controls">
+          <button id="btnStart">Start Camera</button>
+          <label class="uploadButton" for="qrUploadInput" aria-label="Upload QR photo">
+            <span class="uploadIcon" aria-hidden="true">[+]</span>
+            <span>Upload Photo</span>
+          </label>
+          <input id="qrUploadInput" type="file" accept="image/*" hidden />
+          <button id="btnStop" disabled>Stop Camera</button>
+        </div>
+
+        <div class="camera">
+          <video id="video" playsinline></video>
+          <canvas id="canvas" hidden></canvas>
+          <div class="scannerOverlay scannerOverlayIdle" id="scannerOverlay" aria-hidden="true">
+            <div class="scannerFrame"></div>
+            <div class="scannerLine"></div>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p id="outputMessage">Point the camera at a QR code.</p>
+          <p id="outputData"></p>
+        </div>
+
+        <div class="textHolderList" aria-label="Scanner text holders">
+          <div class="textHolderRow textHolderRowPrimary" id="textHolder1Row">
+            <span class="textHolderValue textHolderValuePrimary" id="textHolder1">Text Holder 1</span>
+            <button class="holderIconButton" id="copyHolder1" type="button" aria-label="Copy text holder 1">
+              Copy
+            </button>
+          </div>
+          <div class="textHolderRow" id="textHolder2Row">
+            <span class="textHolderValue" id="textHolder2">Text Holder 2</span>
+            <button class="holderIconButton" id="copyHolder2" type="button" aria-label="Copy text holder 2">
+              Copy
+            </button>
+          </div>
+          <div class="textHolderRow" id="textHolder3Row">
+            <span class="textHolderValue" id="textHolder3">Text Holder 3</span>
+            <div class="holderActions">
+              <button class="holderIconButton" id="toggleHolder3" type="button" aria-label="Show password">
+                Show
+              </button>
+              <button class="holderIconButton" id="copyHolder3" type="button" aria-label="Copy text holder 3">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="splitDivider" aria-hidden="true"></div>
+
+      <section class="panel" id="generatorPanel" aria-labelledby="generatorTitle">
+        <h2 id="generatorTitle">Part 2: QR Generator</h2>
+
+        <div class="stepList">
+          <p class="stepItem">Step 1: Enter text</p>
+        </div>
+
+        <div class="generatorControls">
+          <input
+            id="qrInput"
+            type="text"
+            placeholder="Type text or URL"
+            aria-label="QR data input"
+          />
+        </div>
+
+        <div class="stepList">
+          <p class="stepItem">Step 2: Enter password</p>
+        </div>
+
+        <div class="generatorControls">
+          <input
+            id="generatePassword"
+            type="password"
+            placeholder="Enter password for encryption"
+            aria-label="Generator password"
+          />
+        </div>
+
+        <div class="stepList">
+          <p class="stepItem">Step 3: Generate QR</p>
+        </div>
+
+        <div class="generatorControls">
+          <button id="btnGenerate">Generate QR</button>
+          <button id="btnDownloadQr" type="button" disabled>Download QR</button>
+        </div>
+
+        <div class="qrOutputWrap">
+          <img id="qrImage" alt="Generated QR code" />
+        </div>
+      </section>
+
+      <div class="splitDivider" aria-hidden="true"></div>
+
+      <section class="panel" id="passwordPanel" aria-labelledby="passwordTitle">
+        <h2 id="passwordTitle">Part 3: Password Generator</h2>
+
+        <div class="stepList">
+          <p class="stepItem">Step 1: Choose password size</p>
+        </div>
+
+        <div class="passwordLengthCard">
+          <div class="passwordLengthHead">
+            <span>Password length</span>
+            <strong id="passwordLengthValue">5</strong>
+          </div>
+          <input
+            id="passwordLength"
+            type="range"
+            min="5"
+            max="50"
+            value="5"
+            aria-label="Password length"
+          />
+          <p class="passwordHint">Set any length from 5 to 50 characters.</p>
+        </div>
+
+        <div class="stepList">
+          <p class="stepItem">Step 2: Generate password</p>
+        </div>
+
+        <div class="generatorControls">
+          <button id="btnMakePassword" type="button">Generate Password</button>
+          <button id="btnCopyPassword" type="button" disabled>Copy Password</button>
+        </div>
+
+        <div class="passwordSummary">
+          <span>Generator keeps a balanced random mix of uppercase, lowercase, numbers, and symbols.</span>
+        </div>
+
+        <div class="passwordOutput" id="generatedPassword" aria-live="polite">
+          Your generated password will appear here.
+        </div>
+      </section>
+    </div>
+
+    <p class="note">
+      NOTE: Scanner works best on a secure context (https or localhost). Camera may be blocked on plain file URLs.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
